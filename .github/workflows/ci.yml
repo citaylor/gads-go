@@ -27,7 +27,7 @@ jobs:
         with:
           persist-credentials: false
           submodules: true
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ env.GO_VERSION }}
           cache-dependency-path: gads-go/go.sum
@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ env.GO_VERSION }}
           cache-dependency-path: gads-go/go.sum
@@ -104,7 +104,7 @@ jobs:
         with:
           persist-credentials: false
           submodules: true
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ env.GO_VERSION }}
           cache-dependency-path: gads-go/go.sum
@@ -154,7 +154,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
           submodules: true
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ env.GO_VERSION }}
           cache-dependency-path: gads-go/go.sum
@@ -206,25 +206,25 @@ jobs:
       # gone by the time of the upload)
       - name: Upload gosec results
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' && hashFiles('gads-go/gosec.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: gads-go/gosec.sarif
           category: gosec
       - name: Upload Trivy results
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' && hashFiles('gads-go/trivy-image.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: gads-go/trivy-image.sarif
           category: trivy-image
       - name: Upload Trivy configuration results
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' && hashFiles('gads-go/trivy-config.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: gads-go/trivy-config.sarif
           category: trivy-config
       - name: Upload zizmor results
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' && hashFiles('gads-go/zizmor.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: gads-go/zizmor.sarif
           category: zizmor
