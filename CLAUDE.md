@@ -117,7 +117,7 @@ Go packages, under `gads-go/`:
 
 ## Environment
 
-- Go 1.27.3 is in `~/.local/go` (1.27.2 is kept in `~/.local/go1.27.2`).
+- Go 1.27.4 is in `~/.local/go` (1.27.3 is kept in `~/.local/go1.27.3`).
   Set `export PATH=$HOME/.local/go/bin:$HOME/go/bin:$PATH`. Linters are in
   `~/go/bin`; zizmor is in `~/.local/bin`.
 - The Perl dependencies are in `~/perl5`, loaded with
