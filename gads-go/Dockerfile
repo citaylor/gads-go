@@ -47,7 +47,7 @@ COPY cmd ./cmd
 COPY internal ./internal
 RUN go build -trimpath -ldflags "-s -w" -o /out/gads ./cmd/gads
 
-FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 # WITH_CHROMIUM=1 adds Chromium (/usr/bin/chromium) and its fonts, for the
 # PDFs and images that GADS makes of pages: dashboard and timeline PDFs,
 # /print, timeline and graph images. Off by default, as it triples the
