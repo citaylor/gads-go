@@ -415,7 +415,7 @@ parent directory is never sent to the build.
 |---|---|
 | `db` | postgres:16-alpine, volume `db-data`. Not published to the host. |
 | `app` | Image `gads-go:latest`, not published (port 3000 inside the network), volume `uploads` at `/var/lib/gads/uploads`. Seeds the database on first start. |
-| `proxy` | `caddy:2.10.2-alpine` with `docker/Caddyfile`: HTTPS for `GADS_HOST` on `${GADS_HTTPS_PORT:-443}`, HTTP on `${GADS_HTTP_PORT:-80}` redirected, volumes `caddy-data` and `caddy-config`. Starts once `app` is healthy. |
+| `proxy` | `caddy:2.11.9-alpine` with `docker/Caddyfile`: HTTPS for `GADS_HOST` on `${GADS_HTTPS_PORT:-443}`, HTTP on `${GADS_HTTP_PORT:-80}` redirected, volumes `caddy-data` and `caddy-config`. Starts once `app` is healthy. |
 | `builder` (profile `build`) | Image `gads-go-builder`: Go and gcc, with the source mounted at `/src`, and the conformance suite and GADS-dev mounted read-only. |
 | `dev` (profile `build`) | Builds from the mounted source and runs on `${GADS_DEV_PORT:-3001}` with its own database, `gads_dev`. |
 
