@@ -6,7 +6,8 @@ source:
 description: >
   The record page: viewing a record and a historic version, the form for a
   new record, creating and updating records from the form (with
-  validation errors), the validation request of a curval edit, and deleting.
+  validation errors), the validation request of a curval edit, deleting,
+  and the form of a curval edit modal with a curval that can add records.
 steps:
   - sheet:
       as: cv
@@ -129,3 +130,16 @@ steps:
       as: normal1
       path: /record/3
       expect: { status: 200 }
+  - column:
+      op: update
+      sheet: s
+      column: curval1
+      set: { show_add: 1 }
+  - login: { user: superadmin }
+  - http:
+      id: record_edit_modal_show_add
+      as: superadmin
+      path: "/{sheet:s}/record/?modal={column:s:curval1}"
+      expect: { status: 200 }
+      # dev 665b9c66: edit_columns keeps a curval with show_add in a modal
+      expect_body_contains: [btn-js-curval-modal]
