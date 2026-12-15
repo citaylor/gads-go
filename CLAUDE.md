@@ -4,7 +4,7 @@ This workspace ports [ctrlo GADS](https://github.com/ctrlo/GADS), a Perl and
 Dancer2 application, to Go. A language-neutral conformance suite proves that
 the port behaves the same: every scenario runs against the original Perl
 code and against Go, and the two sets of observations must be identical.
-As of 2026-11-06, against GADS `dev` at `337d733c` (schema 115), all 190
+As of 2026-12-15, against GADS `dev` at `665b9c66` (schema 115), all 190
 scenarios are identical.
 
 ## Rules

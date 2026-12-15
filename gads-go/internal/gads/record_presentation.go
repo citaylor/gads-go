@@ -16,8 +16,8 @@ func (c *Column) HasBrowserCode() bool {
 
 // EditColumnsOptions are the options of Record->edit_columns
 type EditColumnsOptions struct {
-	New, Approval, Child, Modal bool
-	Bulk                        string
+	New, Approval, Child bool
+	Bulk                 string
 }
 
 // EditColumns is Record->edit_columns: the columns shown when editing the
@@ -46,9 +46,6 @@ func (r *Record) EditColumns(o EditColumnsOptions) []*Column {
 	}
 	if o.New {
 		filter(func(c *Column) bool { return c.Userinput() || c.HasBrowserCode() })
-	}
-	if o.Modal {
-		filter(func(c *Column) bool { return !c.IsCurcommon() || !c.ShowAdd() })
 	}
 	if o.Bulk == "update" {
 		filter(func(c *Column) bool { return c.Type != "file" })

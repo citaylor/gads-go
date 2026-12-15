@@ -185,7 +185,7 @@ func (s *Server) processEdit(c *Ctx, id int64, record *gads.Record) (*tt.Hash, *
 		record.SetParentID(child)
 
 		var validationErrors []string
-		for _, col := range record.EditColumns(gads.EditColumnsOptions{New: id == 0, Modal: modal != 0}) {
+		for _, col := range record.EditColumns(gads.EditColumnsOptions{New: id == 0}) {
 			var newv []string
 			if _, ok := c.BodyParam(col.Field()); !ok {
 				continue

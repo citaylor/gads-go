@@ -87,7 +87,7 @@ func (c *Ctx) recordPresentation(r *gads.Record, o recordPresentOpts) *ttLazy {
 	var columns []*gads.Column
 	switch {
 	case o.edit:
-		columns = r.EditColumns(gads.EditColumnsOptions{New: o.new, Approval: o.approval, Child: o.child, Modal: o.modal != 0, Bulk: o.bulk})
+		columns = r.EditColumns(gads.EditColumnsOptions{New: o.new, Approval: o.approval, Child: o.child, Bulk: o.bulk})
 	case o.curvalFields != nil:
 		columns = o.curvalFields
 	default:

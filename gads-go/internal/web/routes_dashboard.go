@@ -185,6 +185,7 @@ func (o *ttDashboardObj) TTMethod(name string, args []any) ([]any, bool, error) 
 			l.Items = append(l.Items, tt.HashOf(
 				"html", o.c.widgetHTML(w),
 				"grid", w.Grid(d.IsShared()),
+				"type", ttValue(w.Row["type"]),
 			))
 		}
 		return one(l)
